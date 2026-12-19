@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Superhero Power Cards</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #eaf2ff;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #183b70;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        .hero-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px;
+            box-shadow: 0px 4px 12px #b5c9e8;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .hero-card:hover {
+            transform: scale(1.05);
+        }
+        .hero-icon {
+            font-size: 55px;
+        }
+        .hero-name {
+            color: #d63384;
+            font-weight: bold;
+        }
+        .power {
+            color: #155724;
+            font-weight: bold;
+        }
+        .btn-custom {
+            background-color: #183b70;
+            color: white;
+            border-radius: 20px;
+        }
+        .btn-custom:hover {
+            background-color: #d63384;
+            color: white;
+        }
+        #heroDisplay {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+<div class="container text-center">
+    <h1>MY SUPERHERO POWER CARDS</h1>
+    <p class="lead">
+        Meet the superheroes and discover their amazing powers!
+    </p>
+    <button class="btn btn-custom btn-lg" onclick="showHeroes()">
+        Show All Superheroes
+    </button>
+    <div class="row justify-content-center" id="heroDisplay">
+    </div>
+</div>
+<script>
+class Superhero {
+    constructor(name, power, weakness, city, icon) {
+        this.name = name;
+        this.power = power;
+        this.weakness = weakness;
+        this.city = city;
+        this.icon = icon;
+    }
+    displayHero() {
+        return `
+        <div class="col-md-4 col-sm-6">
+            <div class="hero-card">
+                <div class="hero-icon">
+                    ${this.icon}
+                </div>
+                <h3 class="hero-name">${this.name}</h3>
+                <p class="power">
+                    Power: ${this.power}
+                </p>
+                <p>
+                    <b>Weakness:</b> ${this.weakness}
+                </p>
+                <p>
+                    <b>Protects:</b> ${this.city}
+                </p>
+                <button class="btn btn-custom"
+                onclick="alert('${this.name} is ready to save the day!')">
+                    Activate Power
+                </button>
+            </div>
+        </div>
+        `;
+    }
+}
+var hero1 = new Superhero(
+    "Superman",
+    "Super Strength",
+    "Kryptonite",
+    "Metropolis",
+    "🦸"
+);
+var hero2 = new Superhero(
+    "Spider-Man",
+    "Web Shooting",
+    "High Pressure",
+    "New York",
+    "🕷️"
+);
+var hero3 = new Superhero(
+    "Wonder Woman",
+    "Super Strength",
+    "Magic Weapons",
+    "Themyscira",
+    "⚔️"
+);
+var hero4 = new Superhero(
+    "Iron Man",
+    "Advanced Technology",
+    "Limited Suit Energy",
+    "New York",
+    "🤖"
+);
+function showHeroes() {
+    var output = "";
+    output += hero1.displayHero();
+    output += hero2.displayHero();
+    output += hero3.displayHero();
+    output += hero4.displayHero();
+    document.getElementById("heroDisplay").innerHTML = output;
+}
+</script>
+</body>
+</html>
